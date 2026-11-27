@@ -1,0 +1,7 @@
+feat(ui): add a compact dashboard
+fix(export): preserve Arabic text
+perf: reduce report rendering time
+docs: add migration notes
+feat(api)!: rename configuration fields
+BREAKING CHANGE: update old field names before upgrading
+fix(export): preserve Arabic text
