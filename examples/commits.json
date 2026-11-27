@@ -1,0 +1,5 @@
+[
+  "feat(ui): add a compact dashboard",
+  {"subject": "fix(export): preserve Arabic text"},
+  {"subject": "feat(api): rename configuration fields", "body": "BREAKING CHANGE: update old field names before upgrading"}
+]
