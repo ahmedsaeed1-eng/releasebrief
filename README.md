@@ -1,24 +1,24 @@
-<div align="center">
-  <img src="assets/logo.svg" width="144" height="144" alt="ReleaseBrief logo" />
-  <h1>ReleaseBrief</h1>
-  <p><strong>Turn commit subjects into a clear, review-ready release draft.</strong></p>
-  <p>
-  <a href="https://img.shields.io/badge/version-0.1.0-2563eb"><img src="https://img.shields.io/badge/version-0.1.0-2563eb?style=flat-square" alt="Version 0.1.0" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square" alt="MIT license" /></a>
-  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python 3.10+" /></a>
-  <a href="https://github.com/ahmedsaeed1-eng/releasebrief/actions/workflows/ci.yml"><img src="https://github.com/ahmedsaeed1-eng/releasebrief/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
-  </p>
-  <p><img src="https://img.shields.io/badge/runtime-dependency--free-0d9488?style=flat-square" alt="No third-party runtime dependencies" />
-  <img src="https://img.shields.io/badge/output-Markdown%20%7C%20JSON-7c3aed?style=flat-square" alt="Markdown and JSON" />
-  <img src="https://img.shields.io/badge/design-local%20first-111827?style=flat-square" alt="Local-first" /></p>
-  <p><a href="#quick-start"><img src="https://img.shields.io/badge/QUICK_START-6d28d9?style=for-the-badge" alt="Quick start" /></a>
-  <a href="#usage"><img src="https://img.shields.io/badge/USAGE-2563eb?style=for-the-badge" alt="Usage" /></a>
-  <a href="#tests"><img src="https://img.shields.io/badge/TESTS-059669?style=for-the-badge" alt="Tests" /></a></p>
-</div>
+![ReleaseBrief timeline](assets/logo.svg)
 
----
+# ReleaseBrief
 
-## What it does
+**A review-ready release draft, before you publish.**
+
+[![Build status](https://github.com/ahmedsaeed1-eng/releasebrief/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmedsaeed1-eng/releasebrief/actions/workflows/ci.yml) · [MIT](LICENSE) · Python 3.10+ · No runtime dependencies
+
+> Collect commit subjects → draft release notes → refine sections → review SemVer.
+>
+> Your repository, tags and releases remain untouched.
+
+| Jump to | Workflow |
+| :--- | :--- |
+| [01 · Collect](#01--collect) | Prepare text or exported JSON |
+| [02 · Draft](#02--draft) | Generate the first changelog |
+| [03 · Refine](#03--refine) | Select output and filter sections |
+| [04 · Review](#04--review-the-version) | Check the version recommendation |
+| [05 · Test](#05--test) | Run unit and CLI verification |
+
+## 01 · Collect
 
 ReleaseBrief is a local Python CLI for drafting release notes from commit subjects you provide. It groups conventional commits, notices breaking changes, removes duplicate subjects, and recommends a stable SemVer increment without applying it. It does not run Git, call external services, mutate project files, create tags, or publish releases.
 
@@ -32,7 +32,7 @@ ReleaseBrief is a local Python CLI for drafting release notes from commit subjec
 | Filters | Include or exclude types without changing bump recommendation |
 | Version | Suggest next `MAJOR.MINOR.PATCH` only; no tag or release mutation |
 
-## Quick start
+## 02 · Draft
 
 Requires Python 3.10 or later. No package installation is required. Clone or download the source repository, then run from its root:
 
@@ -42,7 +42,7 @@ python -m releasebrief examples/commits.txt --current-version 1.2.3
 
 The bundled example includes a breaking change, so the result begins `# 2.0.0`. It is a draft, not a published release.
 
-## Usage
+## 03 · Refine
 
 ```sh
 python -m releasebrief examples/commits.json --input-format json --format json --current-version 1.2.3
@@ -66,7 +66,7 @@ Text expects one subject per line; an immediately following breaking-change foot
 
 The JSON input is an array of strings or objects with a string `subject` and optional string `body`. Unknown object fields are ignored. Non-conventional subjects are counted and omitted; `--strict` makes any such record an error. Invalid input exits with code 2 and writes diagnostics to standard error.
 
-### Recommendation policy
+## 04 · Review the version
 
 | Commit content | Recommended bump |
 |---|---|
@@ -79,7 +79,7 @@ Recommendations use all parsed commits, including types omitted by display filte
 
 Default sections include conventional common types. Custom types are supported through `--include custom-type`. Text and JSON remain local, and Markdown escaping neutralizes common markup in supplied descriptions.
 
-## Tests
+## 05 · Test
 
 ```sh
 python -m unittest discover -s tests -v
