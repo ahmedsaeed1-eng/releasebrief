@@ -27,7 +27,7 @@ ReleaseBrief is a local Python CLI for drafting release notes from commit subjec
 | Input | UTF-8 text or JSON array via local file/stdin |
 | Grouping | Features, fixes, performance, maintenance and more |
 | Breaking changes | `!`, `BREAKING CHANGE:` and `BREAKING-CHANGE:` |
-| Duplicate handling | Exact type/scope/description matches; preserves breaking qualifiers |
+| Duplicate handling | Exact type/scope/description matches; preserves breaking qualifiers and distinct footer notes |
 | Output | Markdown, machine-readable JSON, human-readable console |
 | Filters | Include or exclude types without changing bump recommendation |
 | Version | Suggest next `MAJOR.MINOR.PATCH` only; no tag or release mutation |
