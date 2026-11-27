@@ -41,7 +41,9 @@ def parse_commit(subject: str, body: str = "") -> Commit | None:
         breaking = _BREAKING.fullmatch(line.strip())
         if breaking:
             is_breaking = True
-            note = breaking[1].strip() or note
+            incoming = breaking[1].strip()
+            if incoming and incoming not in (note or "").split("\n"):
+                note = "\n".join(filter(None, (note, incoming)))
     return Commit(match["type"].lower(), match["scope"], match["description"].strip(), is_breaking, note)
 
 
@@ -95,10 +97,13 @@ def parse_records(records: Iterable[tuple[str, str]]) -> Parsed:
             # Preserve a breaking qualifier discovered on a duplicate.
             idx = seen[key]
             previous = result[idx]
-            if commit.breaking and not previous.breaking:
-                result[idx] = commit
-            elif commit.breaking_note and not previous.breaking_note:
-                result[idx] = Commit(previous.type, previous.scope, previous.description, previous.breaking or commit.breaking, commit.breaking_note)
+            notes = list(dict.fromkeys(
+                note for value in (previous.breaking_note, commit.breaking_note)
+                if value for note in value.split("\n")
+            ))
+            result[idx] = Commit(previous.type, previous.scope, previous.description,
+                                 previous.breaking or commit.breaking,
+                                 "\n".join(notes) or None)
             continue
         seen[key] = len(result)
         result.append(commit)
@@ -168,7 +173,7 @@ def render_markdown(preview: dict[str, Any], *, release_date: str | None = None)
             scope = f"**{_md_text(item['scope'])}:** " if item["scope"] else ""
             lines.append(f"- {scope}{_md_text(item['description'])}")
             if item["breaking_note"]:
-                lines.append(f"  - Breaking: {_md_text(item['breaking_note'])}")
+                lines.extend(f"  - Breaking: {_md_text(note)}" for note in item["breaking_note"].split("\n"))
         lines.append("")
     if not preview["sections"]:
         lines.extend(["No matching conventional commits.", ""])
@@ -185,6 +190,6 @@ def render_console(preview: dict[str, Any]) -> str:
             prefix = f"[{_display_text(item['scope'])}] " if item["scope"] else ""
             lines.append(f"  • {prefix}{_display_text(item['description'])}")
             if item["breaking_note"]:
-                lines.append(f"    Breaking: {_display_text(item['breaking_note'])}")
+                lines.extend(f"    Breaking: {_display_text(note)}" for note in item["breaking_note"].split("\n"))
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"
