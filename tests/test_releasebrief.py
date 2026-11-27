@@ -31,6 +31,15 @@ class ReleaseBriefTests(unittest.TestCase):
         self.assertEqual(len(view["sections"]["Breaking changes"]), 2)
         self.assertEqual(view["sections"]["Breaking changes"][0]["breaking_note"], "old option removed")
 
+    def test_distinct_breaking_notes_preserved(self):
+        parsed = parse_records(read_records("feat!: rename export\nBREAKING CHANGE: old header\nBREAKING CHANGE: old footer\nfeat!: rename export\nBREAKING CHANGE: old header\nBREAKING CHANGE: old option", "text"))
+        preview = build_preview(parsed)
+        self.assertEqual(preview["counts"]["duplicates"], 1)
+        self.assertEqual(preview["sections"]["Breaking changes"][0]["breaking_note"], "old header\nold footer\nold option")
+        markdown = render_markdown(preview)
+        for note in ("old header", "old footer", "old option"):
+            self.assertEqual(markdown.count("Breaking: " + note), 1)
+
     def test_semver_priority_and_filters(self):
         self.assertEqual(next_version("2.0.1", "patch"), "2.0.2")
         parsed = parse_records(read_records("feat: add option\nchore: format files", "text"))
