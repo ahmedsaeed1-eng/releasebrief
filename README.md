@@ -4,7 +4,7 @@
 
 **A review-ready release draft, before you publish.**
 
-[![Build status](https://github.com/ahmedsaeed1-eng/releasebrief/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmedsaeed1-eng/releasebrief/actions/workflows/ci.yml) · [MIT](LICENSE) · Python 3.10+ · No runtime dependencies
+[![Build status](https://github.com/ahmedsaeed1-eng/releasebrief/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmedsaeed1-eng/releasebrief/actions/workflows/ci.yml) · [![Repository stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/releasebrief?style=flat-square&color=c084fc)](https://github.com/ahmedsaeed1-eng/releasebrief/stargazers) · [MIT](LICENSE) · Python 3.10+ · No runtime dependencies
 
 > Collect commit subjects → draft release notes → refine sections → review SemVer.
 >
