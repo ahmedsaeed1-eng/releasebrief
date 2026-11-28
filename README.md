@@ -4,7 +4,7 @@
 
 **A review-ready release draft, before you publish.**
 
-[![Build status](https://github.com/ahmedsaeed1-eng/releasebrief/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmedsaeed1-eng/releasebrief/actions/workflows/ci.yml) · [![Repository stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/releasebrief?style=flat-square&color=c084fc)](https://github.com/ahmedsaeed1-eng/releasebrief/stargazers) · [MIT](LICENSE) · Python 3.10+ · No runtime dependencies
+[![Tests](https://github.com/ahmedsaeed1-eng/releasebrief/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/ahmedsaeed1-eng/releasebrief/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) [![Repository stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/releasebrief?style=flat-square&color=c084fc)](https://github.com/ahmedsaeed1-eng/releasebrief/stargazers) [![MIT license](https://img.shields.io/badge/license-MIT-6d28d9?style=flat-square)](LICENSE) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml) [![No runtime dependencies](https://img.shields.io/badge/runtime-stdlib%20only-7c3aed?style=flat-square)](pyproject.toml)
 
 > Collect commit subjects → draft release notes → refine sections → review SemVer.
 >
@@ -31,6 +31,24 @@ ReleaseBrief is a local Python CLI for drafting release notes from commit subjec
 | Output | Markdown, machine-readable JSON, human-readable console |
 | Filters | Include or exclude types without changing bump recommendation |
 | Version | Suggest next `MAJOR.MINOR.PATCH` only; no tag or release mutation |
+
+## Package installation
+
+Once the maintainer publishes this release to PyPI, install its pinned
+Python CLI with:
+
+```sh
+python -m pip install releasebrief==0.1.0
+```
+
+Run the installed entry point against text you provide:
+
+```sh
+printf 'feat: add preferences\nfix: correct exports\n' | releasebrief --current-version 1.2.3
+```
+
+This is a standalone local CLI, not an MCP server. The source checkout
+workflow below remains available with no runtime dependencies.
 
 ## 02 · Draft
 
