@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 from . import __version__
-from .core import build_preview, parse_records, read_records, render_console, render_markdown
+from .core import build_preview, next_version, parse_records, read_records, render_console, render_markdown
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -15,6 +15,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--input-format", choices=("text", "json"), default="text")
     parser.add_argument("--format", choices=("markdown", "json", "console"), default="markdown", help="output format (default: markdown)")
     parser.add_argument("--current-version", metavar="X.Y.Z", help="stable version to suggest a next version from")
+    parser.add_argument("--expect-version", metavar="X.Y.Z", help="fail with exit 2 unless this matches the suggested version (requires --current-version)")
     parser.add_argument("--date", metavar="YYYY-MM-DD", help="optional release date, Markdown only")
     parser.add_argument("--include", metavar="TYPE,TYPE", help="include only these types, except breaking changes")
     parser.add_argument("--exclude", metavar="TYPE,TYPE", default="", help="hide listed types, except breaking changes; does not change bump")
@@ -33,6 +34,12 @@ def main(argv: list[str] | None = None) -> int:
         def types(raw):
             return [part.strip().lower() for part in raw.split(",") if part.strip()]
         result = build_preview(parsed, args.current_version, types(args.include) if args.include is not None else None, types(args.exclude))
+        if args.expect_version is not None:
+            if args.current_version is None:
+                raise ValueError("--expect-version requires --current-version")
+            expected = next_version(args.expect_version, "none")
+            if expected != result["suggested_version"]:
+                raise ValueError(f"expected version {expected}, suggested {result['suggested_version']}")
         if args.date and args.format != "markdown":
             raise ValueError("--date is only supported with Markdown output")
         output = json.dumps(result, ensure_ascii=False, indent=2) + "\n" if args.format == "json" else render_console(result) if args.format == "console" else render_markdown(result, release_date=args.date)
