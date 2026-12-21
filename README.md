@@ -108,3 +108,7 @@ Tests include CLI execution, UTF-8 input, malformed records, strict mode, filter
 ## License and credits
 
 MIT. See [LICENSE](LICENSE) and [THIRD_PARTY.md](THIRD_PARTY.md).
+
+## CI version check
+
+Use `--current-version 2.0.1 --expect-version 2.1.0` to check a proposed release version against the supplied commits. A mismatch exits with status 2 without printing a changelog. This never writes tags or publishes a release.

@@ -72,6 +72,16 @@ class ReleaseBriefTests(unittest.TestCase):
                 self.assertEqual(out.stdout, "")
                 self.assertIn("releasebrief:", out.stderr)
 
+    def test_expect_version(self):
+        args = ("--current-version", "2.0.1", "--format", "json", "--expect-version")
+        actual = self.cli(*args, "2.1.0", text="feat: add export")
+        self.assertEqual(actual.returncode, 0, actual.stderr)
+        self.assertEqual(json.loads(actual.stdout)["suggested_version"], "2.1.0")
+        mismatch = self.cli(*args, "2.0.2", text="feat: add export")
+        self.assertEqual((mismatch.returncode, mismatch.stdout), (2, ""))
+        self.assertIn("suggested 2.1.0", mismatch.stderr)
+        self.assertEqual(self.cli("--expect-version", "2.0.2", text="fix: adjust").returncode, 2)
+
     def test_console_escapes_control_characters(self):
         result = self.cli("--format", "console", text="feat: terminal \x1b[31m sequence")
         self.assertNotIn("\x1b", result.stdout)
